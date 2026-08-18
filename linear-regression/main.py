@@ -3,6 +3,7 @@
 import torch
 import torch.nn as nn
 
+# 训练数据：X为输入特征，Y为对应的标签（Y = 2*X - 1）
 X = torch.tensor([[1.0], [2.0], [3.0], [4.0]])
 Y = torch.tensor([1.0, 3.0, 5.0, 7.0])
 
@@ -22,27 +23,27 @@ class LinearRegressionModel(nn.Module):
 # 创建模型实例
 model = LinearRegressionModel()
 
-# 设置损失函数
-# 这里使用均方误差
+# 设置损失函数：均方误差（Mean Squared Error）
 criterion = nn.MSELoss()
 
-# 设置优化器（这里使用SGD）
-# 0.01表示学习率
+# 设置优化器：随机梯度下降（SGD），学习率为0.01
 optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
 
-# 训练
-num_epochs = 1000  # 训练 1000 轮
+# 训练循环
+num_epochs = 1000  # 训练轮数
 for epoch in range(num_epochs):
     model.train()  # 设置模型为训练模式
 
-    # 前向传播
-    predictions = model(X)  # 模型计算出值
-    loss = criterion(predictions.squeeze(), Y)  # 计算出误差
+    # 前向传播：通过模型计算预测值
+    predictions = model(X)
+    # 计算损失：将预测值与真实标签比较
+    loss = criterion(predictions.squeeze(), Y)
 
-    # 反向传播
-    optimizer.zero_grad()  # 清空之前的梯度
-    loss.backward()  # 计算梯度
-    optimizer.step()  # 更新模型参数
+    # 反向传播：计算梯度并更新参数
+    optimizer.zero_grad()  # 清空梯度缓存
+    loss.backward()        # 反向传播计算梯度
+    optimizer.step()       # 根据梯度更新参数
 
+# 测试模型：预测 x=5 时的 y 值
 value = model(torch.tensor([[5.0]]))
-print("x=5时，猜测y=", value.item())
+print("x=5时，预测y=", value.item())
