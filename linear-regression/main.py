@@ -1,5 +1,3 @@
-#!/usr/bin/python3
-
 import torch
 import torch.nn as nn
 
@@ -43,6 +41,15 @@ for epoch in range(num_epochs):
     optimizer.zero_grad()  # 清空梯度缓存
     loss.backward()        # 反向传播计算梯度
     optimizer.step()       # 根据梯度更新参数
+
+    # 每 100 轮打印一次损失，方便观察收敛过程
+    if (epoch + 1) % 100 == 0:
+        print("第 %4d 轮，损失 = %.6f" % (epoch + 1, loss.item()))
+
+# 模型学到的参数：key 是 w，bias 是 b
+w = model.linear.weight.item()
+b = model.linear.bias.item()
+print("\n学到的参数：w = %.4f，b = %.4f（真实关系是 y = 2x - 1）" % (w, b))
 
 # 测试模型：预测 x=5 时的 y 值
 value = model(torch.tensor([[5.0]]))

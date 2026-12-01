@@ -1,3 +1,9 @@
 torch==2.1.0
 torchvision==0.16.0
 torchaudio==2.1.0
+numpy==1.26.4
+
+# torch 2.1.0 的 torch/torch_version.py 依赖 packaging 做版本比较，
+# 但它的元数据里没有声明这个依赖；而 setuptools 81+ 已移除 pkg_resources
+# （那是 torch 的备选实现），所以必须显式装上，否则 torch.optim 初始化会直接报错
+packaging==26.4
