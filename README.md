@@ -88,6 +88,7 @@ pip install --only-binary=:all: torch==2.1.0 torchvision==0.16.0 torchaudio==2.1
 下面是例子清单：
 
 - [线性回归](./linear-regression)
+- [逐门拆解 LSTM（手写 cell，并与 PyTorch 对齐）](./lstm-gates)
 
 ## 版权
 
