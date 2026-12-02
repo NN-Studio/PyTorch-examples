@@ -90,6 +90,7 @@ pip install --only-binary=:all: torch==2.1.0 torchvision==0.16.0 torchaudio==2.1
 - [线性回归](./linear-regression)
 - [逐门拆解 LSTM（手写 cell，并与 PyTorch 对齐）](./lstm-gates)
 - [LSTM 与 GRU 对比（同一个任务，同一份代码）](./lstm-vs-gru)
+- [销量预测：滑动窗口、按时间切分、基线对照](./sales-forecast-lstm)
 
 ## 版权
 
