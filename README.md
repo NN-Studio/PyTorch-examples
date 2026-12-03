@@ -58,6 +58,9 @@ False
 
 下面两个例子有额外的前置条件，第一次跑之前先看一眼：
 
+- `steel-defect-cnn` 会用 `torchvision` 下载 45MB 的 ImageNet 预训练权重（第一次联网，之后走本地缓存）。纯 CPU 上完整跑完约 5 分钟。
+- 其余例子都是当场合成数据，不联网、几十秒内出结果。
+
 每个例子都是独立目录，进去运行入口文件：
 
 ```
@@ -83,6 +86,7 @@ pip install --only-binary=:all: torch==2.1.0 torchvision==0.16.0 torchaudio==2.1
 └── train.py    训练与评估：训练循环、指标、阈值扫描等
 ```
 
+少数例子按自己的逻辑命名（比如 `lstm-gates/checks.py` 是三组对照校验）。
 每个文件开头都有一段说明，讲清楚"这个文件负责什么、为什么这么拆"。
 
 下面是例子清单：
@@ -92,6 +96,8 @@ pip install --only-binary=:all: torch==2.1.0 torchvision==0.16.0 torchaudio==2.1
 - [LSTM 与 GRU 对比（同一个任务，同一份代码）](./lstm-vs-gru)
 - [销量预测：滑动窗口、按时间切分、基线对照](./sales-forecast-lstm)
 - [液态神经元：时间常数随输入变化](./liquid-time-constant)
+- [19 个液态单元的一维车道控制（模仿学习）](./liquid-car-control)
+- [钢板缺陷检测：迁移学习 + 增广 + 阈值扫描](./steel-defect-cnn)
 
 ## 版权
 
